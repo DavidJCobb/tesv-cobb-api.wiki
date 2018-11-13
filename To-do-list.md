@@ -16,9 +16,7 @@ Detection hook -- can we just... patch *after* the ESODeath hook, to avoid a con
 
 ***
 
-Can we make it possible to set a cell’s lighting template?
-
-It'd be cool to add a CobbAPI-dependent cell editor to Cobb Positioner's MCM. Features we'd need are the ability to get a list of all lighting template forms (to show a dropdown), and the ability to cache lighting templates' editor IDs during load (so the dropdown can show names). The game doesn't store editor IDs for many forms, so we'd need to patch BGSLightingTemplate::LoadForm to cache the editor IDs in an unordered_map<UInt32, std::string> somewhere (ideally a singleton with a different map for each form type we bother patching in this manner).
+Can we make it possible to set a cell’s lighting template? Like, actually change which form the cell uses for its lighting template?
 
 ***
 
