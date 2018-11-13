@@ -2,10 +2,6 @@
 
 ***
 
-We need to verify that the hook for LeveledActor respawns actually catches respawns only, and not loads in general. Easiest way to test is to go to a cell with a LeveledActor, leave, PCB, and return, and see if the hook fires (it shouldn't).
-
-***
-
 The current design for DetectionInterceptService makes it possible for a handle to leak. Let’s say you make a MagicEffect that blinds an actor on-apply and un-blinds them on-finish. If this gets cast on a LeveledActor and that actor respawns, then yes, they’ll be properly un-blinded, but the handle will leak, because the script that was keeping track of it ceased to exist. (A LeveledActor’s respawn does not fire OnEffectFinish!) We can invalidate the handle, but it will still be a zombie handle.
 
 The best way to handle this is to abandon the handle and refcount system entirely. Just have scripts supply a persistence form and a string tag, and use the string tag for registering and unregistering. Don’t bother trying to handle concurrency within a string tag: don’t refcount the tags, and if a LeveledActor resets, throw out all tags associated with it. Make concurrency the responsibility of a scripter. This strikes the best balance between fixing issues, and moving responsibility for issues to the scripter in a way that isn’t an unreasonable imposition.
