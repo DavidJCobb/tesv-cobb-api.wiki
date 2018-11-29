@@ -1,17 +1,13 @@
-**Last updated:** Nov 13 2018
+**Last updated:** Nov 29 2018
 
 ***
 
-DetectionInterceptService needs testing now that it's been rewritten.
+Ensure the collision-primitive patch is up-to-date with the working code in CobbPos.
 
 ***
 
-Detection hook -- can we just... patch *after* the ESODeath hook, to avoid a conflict there? That'd be the optimal way to do it. Shouldn't make people choose between my own mods.
+A question from older code: Why does the TeleportMarkerService clear itself in the load method (i.e. when switching from a session with markers to a session without), and not in response to SKSE's PreLoad event? Just an oversight?
 
 ***
 
-Finish testing the String APIs. We should have at least one custom-written test using Chinese and Latin characters added to a string property via the VMAD (e.g. a regex with Chinese in it, so we can be sure that UTF-8 iteration works).
-
-***
-
-The EditorID hack -- we should probably patch TESForm::GetEditorID for the relevant subclasses, and not just TESForm::SetEditorID.
+Message::WillCrashDueToLength needs to be tested on a Message that will crash.
