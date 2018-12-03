@@ -2,8 +2,12 @@
 
 ***
 
-Ensure the collision-primitive patch is up-to-date with the working code in CobbPos.
+Create easy-to-navigate documentation.
 
 ***
 
-A question from older code: Why does the TeleportMarkerService clear itself in the load method (i.e. when switching from a session with markers to a session without), and not in response to SKSE's PreLoad event? Just an oversight?
+Modify our internal MCM test suite to be more suitable for end users, and get the stuff we use to generate it up onto Github. The test suite would make for a good demo.
+
+***
+
+Add (drafts of) some features to CobbPos that use CobbAPI, so we can have something like a real-world test before we ship.
