@@ -1,4 +1,4 @@
-**Last updated:** Jan 5 2019
+**Last updated:** Jan 7 2019
 
 ***
 
@@ -8,8 +8,4 @@ It's worth noting that for SkyUI, translation files must be encoded using UTF16 
 
 ***
 
-Test the the batch move/spawn/set-motion-type tasks, now that they consistently use refr_ptr. Honestly, the best test for this would just be to stress-test Cobb Positioner, since it uses all of them at some point. Gotta remember to release multiple objects with physics enabled, since I think that's where the batch set-motion-type task gets used.
-
-***
-
-Modify our internal MCM test suite to be more suitable for end users, and get the stuff we use to generate it up onto Github. The test suite would make for a good demo.
+Look into adding a method to remove a single script-added entry from a leveled list.
